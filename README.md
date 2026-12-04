@@ -4,6 +4,8 @@
 
 DeepVertex's desktop mission console for BlueROV2 and BlueOS. Monitor the front and stereo cameras, pilot with a gamepad, follow telemetry, and keep video, snapshots and sensor logs together for each dive.
 
+![Manta Pilot Focus with sample camera imagery and simulated telemetry](assets/pilot-focus-v1.2.0.webp)
+
 ## Downloads
 
 | Platform | Package |
