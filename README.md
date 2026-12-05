@@ -10,10 +10,10 @@ DeepVertex's desktop mission console for BlueROV2 and BlueOS. Monitor the front 
 
 | Platform | Package |
 | --- | --- |
-| Windows 10/11 x64 | [Windows installer](https://github.com/ZaydZaidan/deepvertex-console/releases/download/v1.2.2/DeepVertexMarineConsole-Setup-1.2.2.exe) |
-| Ubuntu 24.04 x64 | [Ubuntu package](https://github.com/ZaydZaidan/deepvertex-console/releases/download/v1.2.2/manta-console_1.2.2_ubuntu24.04_amd64.deb) |
+| Windows 10/11 x64 | [Windows installer](https://github.com/ZaydZaidan/manta-console/releases/download/v1.3.0/DeepVertexMarineConsole-Setup-1.3.0.exe) |
+| Ubuntu 24.04 x64 | [Ubuntu package](https://github.com/ZaydZaidan/manta-console/releases/download/v1.3.0/manta-console_1.3.0_ubuntu24.04_amd64.deb) |
 
-The [release page](https://github.com/ZaydZaidan/deepvertex-console/releases/latest) includes release notes and SHA-256 checksums.
+The [release page](https://github.com/ZaydZaidan/manta-console/releases/latest) includes release notes and SHA-256 checksums.
 
 ### Windows
 
@@ -21,14 +21,27 @@ Run the installer, accept the terms, and open **Manta Mission Console** from the
 
 ### Ubuntu
 
-Install the downloaded package with your package manager and open **Manta Mission Console** from Applications. From a terminal in the download directory, use `sudo apt install ./manta-console_1.2.2_ubuntu24.04_amd64.deb` and run `manta-console`. Users of the previous Python installation can switch by installing the package. Existing saved preferences and dive files stay in their usual locations.
+Install the downloaded package with your package manager and open **Manta Mission Console** from Applications. From a terminal in the download directory, use `sudo apt install ./manta-console_1.3.0_ubuntu24.04_amd64.deb` and run `manta-console`. Existing saved preferences are imported automatically.
+
+## What's new in 1.3.0
+
+- **Stereo capture that survives the field.** The onboard `manta-capture` agent reads each Arducam B0495 once and writes two outputs: raw YUYV survey chunks and a 2 Mbit/s H.264 preview. Chunk rotation happens inside the muxer, so there is no gap at chunk boundaries, and raw chunks are whole-frame aligned with a paired `manifest.json`.
+- **RAW and preview at the same time.** The encoder branch never blocks the raw writer. Both eyes are locked to one mode and checked against the measured SD write budget (23.0 MB/s default, 960×600 @ 10 fps stereo).
+- **History lives in `Documents/Manta`.** Existing `Documents/DeepVertex` sessions are moved once, safely; old settings are imported into the Manta config folder.
+- **Stereo camera ON/OFF** now controls the Manta agent (the BlueOS camera manager cannot encode the B0495's YUYV stream).
+- Front-camera card and layout fixes, plus the deep-black cobalt palette from 1.2.1/1.2.2.
 
 ## First dive
 
 1. Connect the topside computer to the BlueROV2 tether. In Manta, open **Connection** and verify the network setup.
 2. Confirm the MAVLink and camera links, select a workspace, and complete the pre-dive checklist.
-3. Give the dive a name and select a media folder on first capture. The default location is `Documents/DeepVertex`.
+3. Give the dive a name and select a media folder on first capture. The default location is `Documents/Manta`.
+4. For stereo mapping, move both B0495 cameras to the Pi 4 blue USB3 ports; on the USB2 hub the firmware exposes only 960×600@10. The RAW panel shows the link speed and warns when it is USB2.
 
-[DeepVertex Marine](https://www.deepvertex.asia/marine) · [End-User Terms](END-USER-TERMS.txt) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+## Builds and distribution
 
-For support or licensing, contact founder@deepvertex.asia.
+The application is built from the private `manta-console-admin` repository. This public repository contains downloads, checksums and end-user documentation only; it never contains source code or tuning data.
+
+Third-party components remain subject to their own licenses — see `THIRD_PARTY_NOTICES.md`.
+
+Terms of use: see `END-USER-TERMS.txt` (PolyForm Strict 1.0.0).

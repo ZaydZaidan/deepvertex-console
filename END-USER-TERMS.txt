@@ -33,7 +33,7 @@ replace the license text.
 
 5. DATA & PRIVACY
    The console runs locally. It stores session data (recordings, snapshots,
-   logs) in Documents/DeepVertex on your machine; the OpenStreetMap tiles
+   logs) in Documents/Manta on your machine; the OpenStreetMap tiles
    are fetched online. No telemetry leaves your computer.
 
 Third-party components remain subject to their own licenses. These terms do
