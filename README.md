@@ -10,7 +10,7 @@ DeepVertex's desktop mission console for BlueROV2 and BlueOS. Monitor the front 
 
 | Platform | Package |
 | --- | --- |
-| Windows 10/11 x64 | [Windows installer](https://github.com/ZaydZaidan/manta-console/releases/download/v1.3.0/DeepVertexMarineConsole-Setup-1.3.0.exe) |
+| Windows 10/11 x64 | [Windows installer 1.2.2](https://github.com/ZaydZaidan/manta-console/releases/download/v1.2.2/DeepVertexMarineConsole-Setup-1.2.2.exe) — 1.3.0 follows the mirrored build |
 | Ubuntu 24.04 x64 | [Ubuntu package](https://github.com/ZaydZaidan/manta-console/releases/download/v1.3.0/manta-console_1.3.0_ubuntu24.04_amd64.deb) |
 
 The [release page](https://github.com/ZaydZaidan/manta-console/releases/latest) includes release notes and SHA-256 checksums.
