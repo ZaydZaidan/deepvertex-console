@@ -26,7 +26,7 @@ Install the downloaded package with your package manager and open **Manta Missio
 ## What's new in 1.3.0
 
 - **Stereo capture that survives the field.** The onboard `manta-capture` agent reads each Arducam B0495 once and writes two outputs: raw YUYV survey chunks and a 2 Mbit/s H.264 preview. Chunk rotation happens inside the muxer, so there is no gap at chunk boundaries, and raw chunks are whole-frame aligned with a paired `manifest.json`.
-- **RAW and preview at the same time.** The encoder branch never blocks the raw writer. Both eyes are locked to one mode and checked against the measured SD write budget (23.0 MB/s default, 960×600 @ 10 fps stereo).
+- **RAW and preview at the same time.** The encoder branch never blocks the raw writer. Both eyes are locked to one mode and checked against the measured SD write budget (18.4 MB/s field default: 960×600 sensor 10 fps / raw 8 fps; raw 10 fps = 23.0 MB/s optional if the SD is proven). USB2 is the accepted Phase 1 baseline; USB3 is an optional upgrade after cable validation.
 - **History lives in `Documents/Manta`.** Existing `Documents/DeepVertex` sessions are moved once, safely; old settings are imported into the Manta config folder.
 - **Stereo camera ON/OFF** now controls the Manta agent (the BlueOS camera manager cannot encode the B0495's YUYV stream).
 - Front-camera card and layout fixes, plus the deep-black cobalt palette from 1.2.1/1.2.2.
@@ -36,7 +36,7 @@ Install the downloaded package with your package manager and open **Manta Missio
 1. Connect the topside computer to the BlueROV2 tether. In Manta, open **Connection** and verify the network setup.
 2. Confirm the MAVLink and camera links, select a workspace, and complete the pre-dive checklist.
 3. Give the dive a name and select a media folder on first capture. The default location is `Documents/Manta`.
-4. For stereo mapping, move both B0495 cameras to the Pi 4 blue USB3 ports; on the USB2 hub the firmware exposes only 960×600@10. The RAW panel shows the link speed and warns when it is USB2.
+4. For stereo mapping, the accepted Phase 1 baseline is USB2 at 960×600 sensor 10 fps / raw 8 fps (18.4 MB/s). Raw 10 fps (23.0 MB/s) is optional if the SD card is proven. USB3/1920×1200 is optional: only adopt it after a custom cable proves 5000M for 30 minutes. The RAW panel shows the negotiated link speed.
 
 ## Builds and distribution
 
